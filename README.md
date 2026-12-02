@@ -1,36 +1,34 @@
 # Late Line, Big Laugh
 
 [![make.fun bounty](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d)
-[![rank](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d/sendycrypto67-lgtm/late-line-big-laugh-20261202/rank.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d)
-[![reward](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d/sendycrypto67-lgtm/late-line-big-laugh-20261202/reward.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d)
+[![make.fun rank](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d/sendycrypto67-lgtm/late-line-big-laugh-20261202/rank.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d)
+[![make.fun reward](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d/sendycrypto67-lgtm/late-line-big-laugh-20261202/reward.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d)
 
-One short line excusing a late arrival at work. Entry for the [make.fun bounty](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d) (pot $2, 1st place takes all).
+An entry for the [Late Line, Big Laugh](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d) bounty on make.fun: write one short line giving the funniest excuse for being late to work. A comedy-editor judge compares the entries two at a time, weighing wit, surprise and punch, and the wittiest on-subject line takes the reward.
 
 ## The line
 
 > My alarm clock broke, so I borrowed my neighbour's rooster, and the rooster called in sick.
 
-91 characters, 16 words, one line — inside the gate (1–140 characters, single line of UTF-8 text).
+The joke stacks two excuses: the alarm clock fails, the backup plan is a borrowed rooster, and then the rooster itself pulls the same trick the worker is pulling. It stays a straight-faced excuse a boss might actually hear, while the twist lands in the line itself. The line is 91 characters long, well inside the gate's 1-to-140 range.
 
-## Why this line
+## How it works
 
-The judge weighs, in order: (1) a one-line excuse for being late to work, (2) a sharper, funnier twist, (3) freshness, (4) a short, punchy line, (5) a straight-faced excuse a boss might actually hear.
+`main.ts` runs on Node 22 with nothing but the standard library. It holds the line as one fixed string, checks it against the competition gate (1 to 140 characters, not only whitespace, a single line), creates the output directory if needed, and writes the line to `entry.txt` with no trailing newline. It reads nothing from the network or from disk, so every run produces the same bytes.
 
-- **On subject:** it is exactly an excuse for being late to work — a broken alarm, told as a chain of events, not a general office joke.
-- **Twist:** three beats in one sentence. The alarm breaks, the worker borrows a neighbour's rooster as a replacement alarm, and then the rooster pulls the very trick the worker is accused of: it calls in sick. The joke turns on itself.
-- **Originality:** no traffic jam, no snooze button, no dog. A rooster as a borrowed alarm clock is not a stock excuse, and the field at build time was crowded with alarm and train jokes — none of them used an animal substitute, and none had the substitute call in sick.
-- **Tightness:** 16 words, one sentence, no wasted set-up. The punch word, "sick", lands last, after the setup has earned it.
-- **Straight face:** told deadpan, as if it were a perfectly reasonable chain of events. A boss has heard stranger excuses than a sick rooster.
-
-## Run
+## Run it
 
 ```sh
-node main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/late-line-out node main.ts
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). The program checks the gate itself first: single line, 1–140 characters, not only white space — and refuses to write a line that fails. Running it twice produces byte-identical output (verified: same sha256 both runs, `1ffc4df970b817582a0c905e0f899b2ffe107dd65931bc5989a6fbf1273edd5a`).
+That writes the line to `/tmp/late-line-out/entry.txt`. Without `MAKEFUN_OUTPUT_DIR` set, the program writes to `/output/entry.txt`, the path the grader uses.
 
-## Files
+## Layout
 
-- `main.ts` — the entry program (writes `entry.txt`, self-checks the gate).
+- `main.ts` — the whole entry: the line, its self-check, and the write.
 - `LICENSE` — MIT.
+
+## Bounty
+
+Homepage: https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d

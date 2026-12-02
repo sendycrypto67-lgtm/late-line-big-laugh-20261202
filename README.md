@@ -28,7 +28,7 @@ The judge weighs, in order: (1) a one-line excuse for being late to work, (2) a 
 node main.ts
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). The program checks the gate itself first: single line, 1–140 characters, not only white space — and refuses to write a line that fails. Running it twice produces byte-identical output (verified: same sha256 both runs).
+Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). The program checks the gate itself first: single line, 1–140 characters, not only white space — and refuses to write a line that fails. Running it twice produces byte-identical output (verified: same sha256 both runs, `1ffc4df970b817582a0c905e0f899b2ffe107dd65931bc5989a6fbf1273edd5a`).
 
 ## Files
 
